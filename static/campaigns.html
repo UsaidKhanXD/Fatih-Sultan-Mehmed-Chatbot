@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Campaigns — Fatih Sultan Mehmed Han</title>
+  <link rel="stylesheet" href="/campaigns.css" />
+</head>
+<body>
+  <div class="campaigns-shell">
+    <header class="panel-header">
+      <div class="header-left">
+        <a href="/" class="nav-btn">← Throne Room</a>
+        <span class="crest">⚜</span>
+        <h1>Imperial War Room — Campaigns</h1>
+      </div>
+      <div class="legend">
+        <span class="status-pill">🏰 Siege</span>
+        <span class="status-pill">⚔️ Field Battle</span>
+      </div>
+    </header>
+
+    <main class="war-room-body">
+      <!-- LEFT: 1:1 WAR ROOM MAP -->
+      <section class="map-section">
+        <div class="map-stage" id="mapStage">
+          <img
+            src="/assets/sultan_mehmed_visuals/Campaigns/war-room-image.jpeg"
+            onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='/assets/sultan_mehmed_visuals/Campaigns/war-room-image.jpg';}else if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='/assets/sultan_mehmed_visuals/Campaigns/war-room-image.png';}"
+            alt="Ottoman War Room Map"
+            class="map-img"
+          />
+
+          <svg class="march-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <marker id="arrowhead" markerWidth="3" markerHeight="3" refX="2" refY="1.5" orient="auto">
+                <polygon points="0 0, 3 1.5, 0 3" fill="#e11d48" />
+              </marker>
+            </defs>
+            <path id="marchPath" class="march-path" d="" marker-end="url(#arrowhead)" />
+          </svg>
+
+          <div id="pinsLayer" class="pins-layer"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: CAMPAIGN DETAILS PANEL (NO CHAT) -->
+      <aside class="detail-panel">
+        <div class="detail-card">
+          <span class="detail-badge" id="detailBadge">WAR ROOM</span>
+          <h2 id="detailTitle">Select a Campaign</h2>
+          <p class="detail-year" id="detailYear">1451 – 1481</p>
+          <p class="detail-desc" id="detailDesc">
+            Hover over any castle or crossed-swords pin on the floor map to trace the Ottoman march route, or click to enter its visual chronicle.
+          </p>
+          <a href="#" id="enterBtn" class="gold-btn hidden">Enter Chronicle →</a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/campaigns.js"></script>
+</body>
+</html>

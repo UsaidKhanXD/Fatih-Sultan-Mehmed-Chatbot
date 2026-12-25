@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Before Becoming Sultan (1432–1451) — Fatih Sultan Mehmed Han</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/life_before_sultan.css" />
+</head>
+<body>
+  <header class="campaign-topbar">
+    <a href="/" class="back-btn">‹ Throne Room</a>
+    <div class="topbar-title">
+      <span class="campaign-era">1432 – 1451</span>
+      <h1>Life Before Becoming Sultan</h1>
+    </div>
+    <div class="slide-counter" id="slideCounter">1 / 11</div>
+  </header>
+
+  <main class="campaign-layout">
+    <section class="slideshow-pane">
+      <div class="stage-frame">
+        <img id="slideImage" src="" alt="Life Before Becoming Sultan Slide" />
+        <div class="stage-vignette"></div>
+        <div class="stage-caption">
+          <span class="slide-date" id="slideDate"></span>
+          <h2 id="slideTitle"></h2>
+        </div>
+      </div>
+
+      <div class="slideshow-controls">
+        <button id="prevBtn" class="nav-btn" type="button">‹ Previous</button>
+        <div class="dots-container" id="dotsContainer"></div>
+        <button id="nextBtn" class="nav-btn" type="button">Next ›</button>
+      </div>
+    </section>
+
+    <aside class="history-pane">
+      <div class="history-header">
+        <span class="history-badge">Imperial Chronicle</span>
+        <h3 id="historyHeading"></h3>
+        <p class="history-subtitle" id="historySubtitle"></p>
+      </div>
+      <div class="history-body" id="historyBody"></div>
+    </aside>
+  </main>
+
+  <script src="/Campaigns%20JS/life_before_sultan.js"></script>
+</body>
+</html>

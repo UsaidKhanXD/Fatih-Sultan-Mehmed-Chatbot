@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conquest of Constantinople (1453) — Fatih Sultan Mehmed Han</title>
+  <link rel="stylesheet" href="/static/constantinople.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <a href="/campaigns" class="back-btn">&larr; Back to War Room Map</a>
+    <div class="title-block">
+      <h1>Conquest of Constantinople</h1>
+      <span class="subtitle">1453 &middot; The Fall of Byzantium</span>
+    </div>
+    <div class="slide-counter" id="slideCounter">1 / 15</div>
+  </header>
+
+  <main class="campaign-layout">
+    <section class="visual-stage">
+      <div class="image-frame">
+        <img id="slideImage" src="" alt="Constantinople Campaign Scene" />
+      </div>
+
+      <div class="controls-bar">
+        <button id="prevBtn" class="nav-btn">&lsaquo; Previous</button>
+        <div id="dotsContainer" class="dots-container"></div>
+        <button id="nextBtn" class="nav-btn">Next &rsaquo;</button>
+      </div>
+    </section>
+
+    <aside class="history-panel">
+      <div class="history-header">
+        <span class="history-tag" id="slideDate">1451</span>
+        <h2 id="slideTitle">Loading...</h2>
+      </div>
+      <div class="history-body" id="slideHistory"></div>
+    </aside>
+  </main>
+
+  <script src="/constantinople.js"></script>
+</body>
+</html>

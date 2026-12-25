@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatih Sultan Mehmed Han — Imperial Court</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT: ANIMATIONS SCREEN -->
+    <section class="stage-panel" id="stagePanel">
+      <header class="panel-header">
+        <span class="crest">⚜</span>
+        <h1>Imperial Throne Room</h1>
+        <span class="status-pill" id="statusPill">Audience in Session</span>
+      </header>
+
+      <div class="stage-viewport" id="stageViewport">
+        <div class="scene-frame">
+          <img id="sceneImage" src="" alt="Sultan Mehmed II Throne Room" />
+
+          <!-- Clickable Signboard Hotspot: CAMPAIGNS -->
+          <a
+            href="/campaigns"
+            class="signboard-hotspot campaigns-sign"
+            title="Enter Campaigns War Room"
+            aria-label="Campaigns"
+          ></a>
+
+          <!-- Clickable Signboard Hotspot: LIFE BEFORE BECOMING SULTAN -->
+          <a
+            href="/life-before-sultan"
+            class="signboard-hotspot life-before-sign"
+            title="Life Before Becoming Sultan"
+            aria-label="Life Before Becoming Sultan"
+          ></a>
+        </div>
+
+        <!-- Speech Bubble -->
+        <div class="speech-bubble" id="speechBubble">
+          <div class="bubble-speaker" id="bubbleSpeaker">Fatih Sultan Mehmed Han</div>
+          <p id="bubbleText"></p>
+        </div>
+
+        <!-- Click-to-Advance Cutscene Prompt -->
+        <div class="cutscene-banner hidden" id="cutsceneBanner">
+          Click anywhere on the screen to continue...
+        </div>
+
+        <!-- Black Execution Screen -->
+        <div class="execution-overlay hidden" id="executionOverlay">
+          <div class="execution-content">
+            <h2>You Have Been Executed</h2>
+            <p>You disrespected the Sultan. Therefore, you have been executed by him.</p>
+            <button id="restartBtn" class="gold-btn">Seek Another Audience</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: CHAT PANEL -->
+    <section class="chat-panel">
+      <header class="panel-header">
+        <h2>Imperial Divan Chat</h2>
+        <span class="coin-counter" id="coinCounter" title="Gold Pouches Earned">🪙 0</span>
+      </header>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <!-- Advisor Mode Buttons -->
+      <div class="advisor-bar">
+        <span class="advisor-label">Seek Counsel:</span>
+        <button class="advisor-btn" data-advisor="grand_vizier">Grand Vizier</button>
+        <button class="advisor-btn" data-advisor="pasha">Pashas</button>
+        <button class="advisor-btn" data-advisor="turkish_bey">Turkish Beys</button>
+        <button class="advisor-btn" data-advisor="janissary_chief">Janissary Chief</button>
+      </div>
+
+      <!-- Quick Starter Prompts -->
+      <div class="starter-bar" id="starterBar">
+        <button class="starter-chip">How did you conquer Constantinople?</button>
+        <button class="starter-chip">Your strategy is brilliant, my Sultan.</button>
+        <button class="starter-chip">You are a pathetic ruler.</button>
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Address Fatih Sultan Mehmed Han..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="send-btn" id="sendBtn">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

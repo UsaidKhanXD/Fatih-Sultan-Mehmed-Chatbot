@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siege of Belgrade (1440 & 1456) — Fatih Sultan Mehmed Han</title>
+  <link rel="stylesheet" href="/belgrade.css" />
+</head>
+<body>
+  <div class="chronicle-shell">
+    <header class="panel-header">
+      <div class="header-left">
+        <a href="/campaigns" class="nav-btn">← War Room</a>
+        <span class="crest">⚜</span>
+        <h1>Siege of Belgrade (1440 &amp; 1456)</h1>
+      </div>
+      <div class="header-right">
+        <span class="status-pill" id="slideCounter">1 / 9</span>
+      </div>
+    </header>
+
+    <main class="chronicle-body">
+      <!-- LEFT: 16:9 SLIDESHOW -->
+      <section class="stage-section">
+        <div class="slide-viewport" id="slideViewport">
+          <div class="single-slide">
+            <img id="singleImg" src="" alt="Siege of Belgrade Scene" />
+          </div>
+        </div>
+
+        <div class="slide-controls">
+          <button id="prevBtn" class="control-btn" aria-label="Previous slide">&lt; Previous</button>
+          <div class="slide-dots" id="slideDots"></div>
+          <button id="nextBtn" class="control-btn" aria-label="Next slide">Next &gt;</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: FULL-HEIGHT DETAILED HISTORY PANEL -->
+      <aside class="history-panel">
+        <div class="history-card">
+          <div class="history-badge" id="historyDate">1440</div>
+          <h2 id="historyTitle">Loading...</h2>
+          <div class="history-meta" id="historyMeta"></div>
+          <div class="history-divider"></div>
+          <div class="history-body" id="historyText"></div>
+          <div class="history-fact" id="historyFact"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/belgrade.js"></script>
+</body>
+</html>
