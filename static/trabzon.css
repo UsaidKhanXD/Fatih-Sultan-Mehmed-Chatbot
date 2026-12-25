@@ -229,3 +229,69 @@ body {
     height: auto;
   }
 }
+
+/* MOBILE RESPONSIVE HEADER & CONTROLS */
+@media (max-width: 700px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .back-btn {
+    order: 1;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .slide-counter {
+    order: 2;
+    font-size: 0.82rem;
+    min-width: auto;
+  }
+  .title-block {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+  .title-block h1 {
+    font-size: 1.12rem;
+  }
+  .title-block .subtitle {
+    font-size: 0.78rem;
+  }
+  .visual-stage {
+    padding: 14px;
+    gap: 12px;
+  }
+  .controls-bar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .nav-btn {
+    font-size: 0.78rem;
+    padding: 7px 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dots-container {
+    gap: 5px;
+    flex: 1;
+    justify-content: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+  }
+  .history-panel {
+    padding: 18px 16px 26px;
+  }
+}

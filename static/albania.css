@@ -229,3 +229,71 @@ body {
     border-bottom: 2px solid var(--border);
   }
 }
+
+/* MOBILE RESPONSIVE HEADER & CONTROLS */
+@media (max-width: 700px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .campaign-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .header-left {
+    display: contents;
+  }
+  .back-btn {
+    order: 1;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .slide-counter {
+    order: 2;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .campaign-header h1 {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .visual-column {
+    padding: 14px;
+  }
+  .slide-controls {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .nav-btn {
+    font-size: 0.78rem;
+    padding: 6px 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dots {
+    flex: 1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+  }
+  .history-header {
+    padding: 16px 16px 12px;
+  }
+  .history-body {
+    padding: 14px 16px 24px;
+  }
+}

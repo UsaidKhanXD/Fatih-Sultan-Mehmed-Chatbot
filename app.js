@@ -1,15 +1,6 @@
 const DATA = window.COURT_DATA;
 
-const TARGET_LABELS = {
-  me: "me",
-  grand_vizier: "my Grand Vizier",
-  pasha: "my Pasha",
-  turkish_bey: "my Turkish Bey",
-  janissary_chief: "my Janissary Chief"
-};
-
 const state = {
-  activeSpeaker: "mehmed",
   postureIndex: 0,
   pashaIndex: 0,
   beyIndex: 0,
@@ -17,9 +8,6 @@ const state = {
   coins: 0,
   inExecution: false,
   executionStep: -1,
-  inHajib: false,
-  hajibStep: -1,
-  hajibCommand: "",
   isDead: false,
   busy: false,
   history: []
@@ -47,6 +35,17 @@ function setStage(src, speakerKey, text) {
   el.bubbleText.textContent = text;
 }
 
+function scrollChatToBottom() {
+  const scroll = () => {
+    el.chatMessages.scrollTo({
+      top: el.chatMessages.scrollHeight,
+      behavior: "smooth"
+    });
+  };
+  requestAnimationFrame(scroll);
+  setTimeout(scroll, 80);
+}
+
 function addMessage(senderKey, text, isUser = false) {
   const div = document.createElement("div");
   div.className = isUser ? "msg user" : `msg court ${senderKey}`;
@@ -63,9 +62,9 @@ function addMessage(senderKey, text, isUser = false) {
   div.appendChild(body);
 
   el.chatMessages.appendChild(div);
-  el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+  scrollChatToBottom();
 
-  state.history.push({ speaker: isUser ? "user" : senderKey, text });
+  state.history.push({ speaker: isUser ? "user" : senderKey, text: String(text).slice(0, 600) });
 }
 
 function nextPostureFrame() {
@@ -73,76 +72,15 @@ function nextPostureFrame() {
   return DATA.postures[state.postureIndex];
 }
 
-function getAdvisorFrame(advisorKey) {
-  const cfg = DATA.advisors[advisorKey];
-  if (!cfg) return DATA.postures[0];
-
-  if (advisorKey === "pasha") {
-    const frame = cfg.frames[state.pashaIndex];
-    state.pashaIndex = (state.pashaIndex + 1) % cfg.frames.length;
-    return frame;
-  }
-  if (advisorKey === "turkish_bey") {
-    const frame = cfg.frames[state.beyIndex];
-    state.beyIndex = (state.beyIndex + 1) % cfg.frames.length;
-    return frame;
-  }
-  return cfg.frames[0];
-}
-
 function setInputsDisabled(disabled) {
   el.userInput.disabled = disabled;
   el.sendBtn.disabled = disabled;
-  document.querySelectorAll(".advisor-btn, .starter-chip").forEach((b) => {
+  document.querySelectorAll(".advisor-btn").forEach((b) => {
     b.disabled = disabled;
   });
 }
 
-function startHajibOrder(hajibCommand) {
-  state.inHajib = true;
-  state.hajibStep = 0;
-  state.hajibCommand = hajibCommand;
-  setInputsDisabled(true);
-  el.statusPill.textContent = "Imperial Order";
-
-  setStage(
-    DATA.hajibFrames[0],
-    "hajib",
-    "The Imperial Hajib steps forward... (Click scene to continue)"
-  );
-}
-
-function advanceHajibOrder() {
-  if (!state.inHajib) return;
-  state.hajibStep += 1;
-
-  if (state.hajibStep === 1) {
-    setStage(DATA.hajibFrames[1], "mehmed", state.hajibCommand);
-    addMessage("mehmed", state.hajibCommand);
-    return;
-  }
-
-  if (state.hajibStep === 2) {
-    setStage(DATA.hajibFrames[2], "hajib", DATA.hajibAckLine);
-    addMessage("hajib", DATA.hajibAckLine);
-    return;
-  }
-
-  // Click after Frame 3 returns to normal court
-  state.inHajib = false;
-  state.hajibStep = -1;
-  state.hajibCommand = "";
-  el.statusPill.textContent = "Audience in Session";
-  setStage(
-    DATA.postures[state.postureIndex],
-    "mehmed",
-    "The Hajib departs to carry out my command."
-  );
-  setInputsDisabled(false);
-  el.userInput.focus();
-}
-
-function startExecution(target = "me") {
+function startExecution() {
   state.inExecution = true;
   state.executionStep = 0;
   setInputsDisabled(true);
@@ -150,9 +88,7 @@ function startExecution(target = "me") {
   el.statusPill.className = "status-pill danger";
   el.cutsceneBanner.classList.remove("hidden");
 
-  const step = { ...DATA.executionSteps[0] };
-  step.dialogue = `How dare you disrespect ${TARGET_LABELS[target] || "me"}?!`;
-
+  const step = DATA.executionSteps[0];
   setStage(step.frame, step.speaker, step.dialogue);
   addMessage(step.speaker, step.dialogue);
 }
@@ -183,16 +119,23 @@ async function callBackend(speaker, message) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       speaker,
-      message,
-      history: state.history,
-      warning_count: state.warningCount
+      message: String(message).slice(0, 600),
+      history: state.history.slice(-10),
+      warning_count: Math.min(state.warningCount, 5)
     })
   });
+  if (!res.ok) {
+    const errText =
+      res.status === 429
+        ? "Hold a moment—the court requires a brief pause before your next petition."
+        : "The court scribe could not record that message. Please try again.";
+    return { reply: errText, mood: "normal" };
+  }
   return res.json();
 }
 
 async function handleUserSubmit(text) {
-  if (!text.trim() || state.busy || state.inExecution || state.inHajib || state.isDead) return;
+  if (!text.trim() || state.busy || state.inExecution || state.isDead) return;
   state.busy = true;
   setInputsDisabled(true);
 
@@ -200,13 +143,12 @@ async function handleUserSubmit(text) {
   el.userInput.value = "";
 
   try {
-    const speaker = state.activeSpeaker;
-    const data = await callBackend(speaker, text);
+    const data = await callBackend("mehmed", text);
     const mood = data.mood || "normal";
 
     if (mood === "execute") {
       addMessage("mehmed", data.reply);
-      startExecution(data.target || (speaker === "mehmed" ? "me" : speaker));
+      startExecution();
       return;
     }
 
@@ -224,33 +166,13 @@ async function handleUserSubmit(text) {
       addMessage("grand_vizier", DATA.rewardVizierLine);
       setStage(DATA.rewardFrame, "grand_vizier", DATA.rewardVizierLine);
     } else {
-      const currentFrame =
-        speaker === "mehmed" ? nextPostureFrame() : getAdvisorFrame(speaker);
-      addMessage(speaker, data.reply);
-      setStage(currentFrame, speaker, data.reply);
-
-      if (data.hajib_order && data.hajib_command) {
-        startHajibOrder(data.hajib_command);
-        return;
-      }
-
-      if (data.hand_off && data.hand_off !== "none" && data.hand_off !== speaker) {
-        state.activeSpeaker = data.hand_off;
-        el.userInput.placeholder = `Address ${DATA.speakerNames[state.activeSpeaker]}...`;
-
-        const nextData = await callBackend(state.activeSpeaker, text);
-        const nextFrame =
-          state.activeSpeaker === "mehmed"
-            ? nextPostureFrame()
-            : getAdvisorFrame(state.activeSpeaker);
-
-        addMessage(state.activeSpeaker, nextData.reply);
-        setStage(nextFrame, state.activeSpeaker, nextData.reply);
-      }
+      const frame = nextPostureFrame();
+      addMessage("mehmed", data.reply);
+      setStage(frame, "mehmed", data.reply);
     }
   } finally {
     state.busy = false;
-    if (!state.inExecution && !state.inHajib && !state.isDead) {
+    if (!state.inExecution && !state.isDead) {
       setInputsDisabled(false);
       el.userInput.focus();
     }
@@ -258,7 +180,7 @@ async function handleUserSubmit(text) {
 }
 
 async function handleAdvisorClick(advisorKey) {
-  if (state.busy || state.inExecution || state.inHajib || state.isDead) return;
+  if (state.busy || state.inExecution || state.isDead) return;
   state.busy = true;
   setInputsDisabled(true);
 
@@ -266,7 +188,14 @@ async function handleAdvisorClick(advisorKey) {
   addMessage(advisorKey, cfg.permissionRequest);
   addMessage("mehmed", cfg.sultanGrant);
 
-  const frame = getAdvisorFrame(advisorKey);
+  let frame = cfg.frames[0];
+  if (advisorKey === "pasha") {
+    frame = cfg.frames[state.pashaIndex];
+    state.pashaIndex = (state.pashaIndex + 1) % cfg.frames.length;
+  } else if (advisorKey === "turkish_bey") {
+    frame = cfg.frames[state.beyIndex];
+    state.beyIndex = (state.beyIndex + 1) % cfg.frames.length;
+  }
 
   try {
     const lastUserMsg =
@@ -275,9 +204,6 @@ async function handleAdvisorClick(advisorKey) {
     const data = await callBackend(advisorKey, lastUserMsg);
     addMessage(advisorKey, data.reply);
     setStage(frame, advisorKey, data.reply);
-
-    state.activeSpeaker = advisorKey;
-    el.userInput.placeholder = `Address ${DATA.speakerNames[advisorKey]}...`;
   } finally {
     state.busy = false;
     setInputsDisabled(false);
@@ -285,16 +211,12 @@ async function handleAdvisorClick(advisorKey) {
 }
 
 function resetCourt() {
-  state.activeSpeaker = "mehmed";
   state.postureIndex = 0;
   state.pashaIndex = 0;
   state.beyIndex = 0;
   state.warningCount = 0;
   state.inExecution = false;
   state.executionStep = -1;
-  state.inHajib = false;
-  state.hajibStep = -1;
-  state.hajibCommand = "";
   state.isDead = false;
   state.busy = false;
   state.history = [];
@@ -304,7 +226,6 @@ function resetCourt() {
   el.cutsceneBanner.classList.add("hidden");
   el.statusPill.textContent = "Audience in Session";
   el.statusPill.className = "status-pill";
-  el.userInput.placeholder = "Address Fatih Sultan Mehmed Han...";
   setInputsDisabled(false);
 
   setStage(DATA.postures[0], "mehmed", DATA.openingGreeting);
@@ -321,15 +242,7 @@ document.querySelectorAll(".advisor-btn").forEach((btn) => {
   btn.addEventListener("click", () => handleAdvisorClick(btn.dataset.advisor));
 });
 
-document.querySelectorAll(".starter-chip").forEach((chip) => {
-  chip.addEventListener("click", () => handleUserSubmit(chip.textContent));
-});
-
-el.stageViewport.addEventListener("click", () => {
-  if (state.inExecution) advanceExecution();
-  else if (state.inHajib) advanceHajibOrder();
-});
-
+el.stageViewport.addEventListener("click", advanceExecution);
 el.restartBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   resetCourt();

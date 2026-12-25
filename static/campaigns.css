@@ -24,6 +24,7 @@ body {
   color: var(--text);
   font-family: "Georgia", "Times New Roman", serif;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -31,12 +32,14 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
 }
 
 .panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 12px 18px;
   background: #120d0a;
   border-bottom: 1px solid var(--border);
@@ -46,6 +49,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .panel-header h1 {
@@ -68,6 +72,7 @@ body {
   color: var(--gold-soft);
   text-decoration: none;
   font-family: system-ui, sans-serif;
+  white-space: nowrap;
 }
 
 .nav-btn:hover {
@@ -78,6 +83,7 @@ body {
 .legend {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .war-room-body {
@@ -261,4 +267,99 @@ body {
   background: #2b2118;
   color: var(--muted);
   pointer-events: none;
+}
+
+/* MOBILE & TABLET RESPONSIVE LAYOUT */
+@media (max-width: 900px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .campaigns-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .header-left {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .panel-header h1 {
+    font-size: 0.92rem;
+  }
+
+  .legend {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav-btn,
+  .status-pill {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+
+  .war-room-body {
+    grid-template-columns: 1fr;
+  }
+
+  .map-section {
+    border-right: none;
+    border-bottom: 2px solid var(--border);
+    width: 100%;
+  }
+
+  .map-stage {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .detail-panel {
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .detail-card {
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  .detail-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .detail-desc {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .campaign-pin {
+    width: 22px;
+    height: 22px;
+    font-size: 0.66rem;
+    border-width: 1.2px;
+  }
+
+  .pin-label {
+    top: 23px;
+    font-size: 0.56rem;
+    padding: 1px 4px;
+  }
 }

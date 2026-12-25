@@ -259,3 +259,87 @@ body {
   line-height: 1.55;
   font-family: system-ui, sans-serif;
 }
+
+/* MOBILE RESPONSIVE HEADER & CONTROLS */
+@media (max-width: 960px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .chronicle-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .chronicle-body {
+    grid-template-columns: 1fr;
+  }
+  .stage-section {
+    border-right: none;
+    border-bottom: 2px solid var(--border);
+    padding: 14px;
+    gap: 12px;
+  }
+  .single-slide {
+    max-height: none;
+  }
+  .history-card {
+    padding: 18px 16px 26px;
+    height: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .panel-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .header-left {
+    display: contents;
+  }
+  .nav-btn {
+    order: 1;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .crest {
+    display: none;
+  }
+  .status-pill {
+    order: 2;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .panel-header h1 {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .slide-controls {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .control-btn {
+    font-size: 0.78rem;
+    padding: 6px 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .slide-dots {
+    flex: 1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: center;
+    gap: 5px;
+  }
+  .dot-btn {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+  }
+}
